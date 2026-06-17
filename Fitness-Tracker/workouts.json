@@ -1,0 +1,93 @@
+[
+  {
+    "Id": "af730c32-d74a-4b9d-9cb8-4700fea77ac5",
+    "Date": "2026-06-17T21:28:49.5278087Z",
+    "Duration": "00:01:46",
+    "Calories": 16.488888888888887,
+    "Type": "Cardio"
+  },
+  {
+    "Id": "02116ca6-fe20-4318-ab15-9798ad78a016",
+    "Date": "2026-06-17T21:29:11.5353972Z",
+    "Duration": "00:00:09",
+    "Calories": 12.25,
+    "Type": "Cardio"
+  },
+  {
+    "Id": "bd7ce8f7-616a-4fc7-bb9e-592aed2c2c95",
+    "Date": "2026-06-17T21:31:44.2215096Z",
+    "Duration": "00:02:13",
+    "Calories": 517.2222222222223,
+    "Type": "Cardio"
+  },
+  {
+    "Id": "41393d06-6a62-4112-ba24-901b60fc154a",
+    "Date": "2026-06-17T21:32:31.5756165Z",
+    "Duration": "00:00:38",
+    "Calories": 0,
+    "Type": "Strength"
+  },
+  {
+    "Id": "da24df1a-308f-4a05-ac97-141a310c31e0",
+    "Date": "2026-06-17T21:32:46.5030531Z",
+    "Duration": "00:00:04",
+    "Calories": 0,
+    "Type": "Strength"
+  },
+  {
+    "Id": "dfafb5a6-c665-4cfe-9df2-b1f747296e91",
+    "Date": "2026-06-17T21:42:50.0892286Z",
+    "Duration": "00:01:31",
+    "Calories": 0,
+    "Type": "Strength"
+  },
+  {
+    "Id": "542b44b5-52e7-4bdd-b8b8-9d56f5646d43",
+    "Date": "2026-06-17T21:43:21.3064651Z",
+    "Duration": "00:00:03",
+    "Calories": 29.166666666666668,
+    "Type": "Cardio"
+  },
+  {
+    "Id": "0efb21e6-f6f8-4989-bfcb-a024f2b30e1b",
+    "Date": "2026-06-17T21:43:34.639726Z",
+    "Duration": "00:00:04",
+    "Calories": 777.7777777777778,
+    "Type": "Cardio"
+  },
+  {
+    "Id": "e05b3da5-359c-4fbb-8714-3f7521aeb2f9",
+    "Date": "2026-06-17T21:48:38.981588Z",
+    "Duration": "00:00:02",
+    "Calories": 0.3111111111111111,
+    "Type": "Cardio"
+  },
+  {
+    "Id": "11f39f6a-1059-42c9-8b1a-3174dd6d686a",
+    "Date": "2026-06-17T21:50:29.7759388Z",
+    "Duration": "00:00:11",
+    "Calories": 0,
+    "Type": "Strength"
+  },
+  {
+    "Id": "f8ba2e31-f4b6-46de-9b19-c3e84f03d1ab",
+    "Date": "2026-06-17T21:54:58.9810773Z",
+    "Duration": "00:00:06",
+    "Calories": 5000,
+    "Type": "Strength"
+  },
+  {
+    "Id": "2fda12b1-36b5-45a3-bca7-a99431cbcc2a",
+    "Date": "2026-06-17T21:55:41.5802624Z",
+    "Duration": "00:00:18",
+    "Calories": 2.8000000000000003,
+    "Type": "Cardio"
+  },
+  {
+    "Id": "c1a99cf8-8f06-49a7-94f5-0c00ee8ae5fa",
+    "Date": "2026-06-17T21:56:28.7546844Z",
+    "Duration": "00:00:04",
+    "Calories": 0,
+    "Type": "Strength"
+  }
+]

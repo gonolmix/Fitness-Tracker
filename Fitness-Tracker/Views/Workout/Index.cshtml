@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Трекер тренировок";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-5">Трекер тренировок</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("Cardio")" class="btn btn-primary btn-lg w-100">
+                Кардио (Бег)
+            </a>
+        </div>
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("Strength")" class="btn btn-secondary btn-lg w-100">
+                Силовая тренировка
+            </a>
+        </div>
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("History")" class="btn btn-info btn-lg w-100">
+                История и статистика
+            </a>
+        </div>
+    </div>
+</div>
