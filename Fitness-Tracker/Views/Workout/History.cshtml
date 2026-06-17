@@ -1,0 +1,90 @@
+﻿@using Fitness_Tracker.Core
+@using Fitness_Tracker.Core.structs
+@{
+    ViewData["Title"] = "История тренировок";
+    IEnumerable<WorkoutMetrics> workouts = ViewBag.Workouts;
+    WorkoutStatistics statistics = ViewBag.Statistics;
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">История тренировок и статистика</h1>
+
+    @if (!workouts.Any())
+    {
+        <div class="alert alert-info text-center">
+            История пуста. Начните тренировку!
+        </div>
+    }
+    else
+    {
+        <div class="mb-5">
+            <h2>Общая статистика</h2>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Общая длительность</h5>
+                            <p class="fs-4 mb-0">@statistics.TotalDuration.ToString(@"dd\.hh\:mm\:ss")</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Средние калории</h5>
+                            <p class="fs-4 mb-0">@statistics.AverageCalories.ToString("F1") ккал</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Максимум калорий</h5>
+                            <p class="fs-4 mb-0">@statistics.MaxCalories.ToString("F1") ккал</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Калории по типам тренировок</h3>
+            <div class="row">
+                @foreach (var item in statistics.CaloriesByType)
+                {
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">@item.Key</h5>
+                                <p class="fs-4 mb-0">@item.Value.ToString("F1") ккал</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <h2>История тренировок</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Тип</th>
+                    <th>Длительность</th>
+                    <th>Калории</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var workout in workouts)
+                {
+                    <tr>
+                        <td>@workout.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@workout.Type</td>
+                        <td>@workout.Duration.ToString(@"hh\:mm\:ss")</td>
+                        <td>@workout.Calories.ToString("F1") ккал</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a href="@Url.Action("Index")" class="btn btn-primary">На главную</a>
+</div>

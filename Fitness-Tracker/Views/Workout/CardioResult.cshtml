@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Результаты кардио";
+    TimeSpan duration = ViewBag.Duration;
+    double calories = ViewBag.Calories;
+}
+
+<div class="container mt-5">
+    <div class="card mx-auto" style="max-width: 500px;">
+        <div class="card-body">
+            <h2 class="text-center mb-4">Результаты тренировки</h2>
+
+            <div class="mb-3">
+                <strong>Время:</strong> @duration.ToString(@"mm\:ss")
+            </div>
+            <div class="mb-3">
+                <strong>Сожжено калорий:</strong> @calories.ToString("F1") ккал
+            </div>
+
+            <a href="@Url.Action("Index")" class="btn btn-primary w-100">На главную</a>
+        </div>
+    </div>
+</div>

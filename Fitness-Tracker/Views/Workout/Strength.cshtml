@@ -1,0 +1,163 @@
+﻿@{
+    ViewData["Title"] = "Силовая тренировка";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Силовая тренировка</h1>
+
+    <div id="setup" class="card mx-auto" style="max-width: 500px;">
+        <div class="card-body">
+            <h3 class="card-title">Параметры:</h3>
+            <div class="mb-3">
+                <label class="form-label">Вес отягощения (кг):</label>
+                <input type="number" id="weightKg" class="form-control" value="50" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Коэффициент интенсивности:</label>
+                <input type="number" id="intensityFactor" class="form-control" value="0.03" step="0.01" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Повторений в подходе:</label>
+                <input type="number" id="repsPerSet" class="form-control" value="10" min="1" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Цель (калории):</label>
+                <input type="number" id="goalCalories" class="form-control" value="500" />
+            </div>
+            <button id="startBtn" class="btn btn-success w-100">Начать тренировку</button>
+        </div>
+    </div>
+
+    <div id="goalNotification" class="alert alert-success d-none mx-auto" style="max-width: 500px; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000;">
+        <strong>Цель достигнута!</strong>
+    </div>
+
+    <div id="workout" class="card mx-auto d-none" style="max-width: 500px;">
+        <div class="card-body">
+            <h2 class="text-center">Тренировка идет...</h2>
+            <div class="stats bg-light p-4 rounded mb-3">
+                <p class="mb-2 fs-5">Время: <span id="currentTime">00:00</span></p>
+                <p class="mb-2 fs-5">Подходы: <span id="currentSets">0</span></p>
+                <p class="mb-2 fs-5">Всего повторений: <span id="totalReps">0</span></p>
+                <p class="mb-0 fs-5">Калории: <span id="currentCalories">0.0</span> ккал</p>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button id="startSetBtn" class="btn btn-primary">Начать подход</button>
+                <button id="finishSetBtn" class="btn btn-warning d-none">Завершить подход</button>
+                <button id="stopBtn" class="btn btn-danger">Завершить тренировку</button>
+            </div>
+        </div>
+    </div>
+
+    <form id="finishForm" method="post" action="@Url.Action("FinishStrength")" class="d-none">
+        <input type="hidden" name="weightKg" id="finalWeightKg" />
+        <input type="hidden" name="intensityFactor" id="finalIntensityFactor" />
+        <input type="hidden" name="durationSeconds" id="finalDuration" />
+        <input type="hidden" name="sets" id="finalSets" />
+        <input type="hidden" name="totalReps" id="finalTotalReps" />
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        let startTime;
+        let timerInterval;
+        let weightKg = 50;
+        let intensityFactor = 0.03;
+        let repsPerSet = 10;
+        let goalCalories = 500;
+        let sets = 0;
+        let totalReps = 0;
+        let isSetInProgress = false;
+        let goalReached = false;
+
+        document.getElementById('startBtn').addEventListener('click', function() {
+            weightKg = parseFloat(document.getElementById('weightKg').value);
+            intensityFactor = parseFloat(document.getElementById('intensityFactor').value);
+            repsPerSet = parseInt(document.getElementById('repsPerSet').value);
+            goalCalories = parseFloat(document.getElementById('goalCalories').value);
+            goalReached = false;
+
+            document.getElementById('setup').classList.add('d-none');
+            document.getElementById('workout').classList.remove('d-none');
+            document.getElementById('goalNotification').classList.add('d-none');
+
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+            sets = 0;
+            totalReps = 0;
+            isSetInProgress = false;
+            updateDisplay();
+        });
+
+        document.getElementById('startSetBtn').addEventListener('click', function() {
+            if (!isSetInProgress) {
+                isSetInProgress = true;
+                document.getElementById('startSetBtn').classList.add('d-none');
+                document.getElementById('finishSetBtn').classList.remove('d-none');
+                updateDisplay();
+            }
+        });
+
+        document.getElementById('finishSetBtn').addEventListener('click', function() {
+            if (isSetInProgress) {
+                sets++;
+                totalReps += repsPerSet;
+                isSetInProgress = false;
+                document.getElementById('startSetBtn').classList.remove('d-none');
+                document.getElementById('finishSetBtn').classList.add('d-none');
+                updateDisplay();
+                updateCalories();
+            }
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', function() {
+            clearInterval(timerInterval);
+
+            const durationSeconds = Math.floor((new Date() - startTime) / 1000);
+
+            document.getElementById('finalWeightKg').value = weightKg;
+            document.getElementById('finalIntensityFactor').value = intensityFactor;
+            document.getElementById('finalDuration').value = durationSeconds;
+            document.getElementById('finalSets').value = sets;
+            document.getElementById('finalTotalReps').value = totalReps;
+
+            document.getElementById('finishForm').submit();
+        });
+
+        function updateTimer() {
+            const elapsed = new Date() - startTime;
+            const seconds = Math.floor(elapsed / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+
+            document.getElementById('currentTime').textContent =
+                `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateDisplay() {
+            document.getElementById('currentSets').textContent = sets;
+            document.getElementById('totalReps').textContent = totalReps;
+        }
+
+        function updateCalories() {
+            const calories = totalReps * weightKg * intensityFactor;
+            document.getElementById('currentCalories').textContent = calories.toFixed(1);
+
+            if (!goalReached && calories >= goalCalories) {
+                goalReached = true;
+                showGoalNotification();
+            }
+        }
+
+        function showGoalNotification() {
+            const notification = document.getElementById('goalNotification');
+            notification.classList.remove('d-none');
+
+            setTimeout(() => {
+                notification.classList.add('d-none');
+            }, 5000);
+        }
+    </script>
+}
